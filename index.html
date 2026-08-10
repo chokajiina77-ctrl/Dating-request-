@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Just For You ❤️</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    background: linear-gradient(to right, #ff6a88, #ff99ac);
+    color: #fff;
+    padding: 40px;
+}
+
+.box {
+    background: rgba(255,255,255,0.15);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 520px;
+    margin: auto;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+h1, h2 {
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+button {
+    padding: 12px 22px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    background: white;
+    color: #ff4d6d;
+    font-weight: bold;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="page1">
+    <h1>Hey You… 💌</h1>
+    <p>
+        I don’t know how you do it…<br><br>
+        but somehow you stay on my mind more than you should 😌❤️<br><br>
+        And honestly… I’m not even trying to stop it.
+    </p>
+    <button onclick="nextPage()">Tell me more 💖</button>
+</div>
+
+<div class="box" id="page2" style="display:none;">
+    <h2>So here’s the thing… 💕</h2>
+    <p>
+        I’ve been craving a little time with you…<br>
+        just you and me… no distractions 😏
+    </p>
+    <button onclick="nextPage2()">Continue 👀</button>
+</div>
+
+<div class="box" id="page3" style="display:none;">
+    <h2>Will you go on a date with me? ❤️</h2>
+    <button onclick="nextPage3()">Yes 😍</button>
+    <button onclick="nextPage3()">You don’t even have to ask 😘</button>
+</div>
+
+<div class="box" id="page4" style="display:none;">
+    <h2>You choose the date 🗓️</h2>
+    <p>
+        Pick a day…<br>
+        I’ll be the one counting the moments till then 💭
+    </p>
+    <input type="date" id="date">
+    <br><br>
+    <button onclick="nextPage4()">Next 💕</button>
+</div>
+
+<div class="box" id="page5" style="display:none;">
+    <h2>Now imagine this… 🌙</h2>
+    <p>
+        A quiet night…<br><br>
+        📍 Your room<br>
+        🌙 Just us<br><br>
+        Maybe a little talking…<br>
+        maybe a little laughing…<br><br>
+        or maybe… something more 😏❤️
+    </p>
+    <button onclick="showResult()">Finish 💌</button>
+</div>
+
+<div class="box" id="page6" style="display:none;">
+    <h2>It’s a date… and I mean it 💖</h2>
+    <p id="result"></p>
+</div>
+
+<script>
+function nextPage() {
+    document.getElementById('page1').style.display = 'none';
+    document.getElementById('page2').style.display = 'block';
+}
+
+function nextPage2() {
+    document.getElementById('page2').style.display = 'none';
+    document.getElementById('page3').style.display = 'block';
+}
+
+function nextPage3() {
+    document.getElementById('page3').style.display = 'none';
+    document.getElementById('page4').style.display = 'block';
+}
+
+function nextPage4() {
+    document.getElementById('page4').style.display = 'none';
+    document.getElementById('page5').style.display = 'block';
+}
+
+function showResult() {
+    let date = document.getElementById('date').value;
+
+    document.getElementById('page5').style.display = 'none';
+    document.getElementById('page6').style.display = 'block';
+
+    document.getElementById('result').innerHTML =
+        "📅 Date: <b>" + date + "</b><br><br>" +
+        "📍 Your room<br>" +
+        "🌙 Night<br><br>" +
+        "And trust me…<br><br>" +
+        "I’m going to make that night very hard to forget 😌❤️";
+}
+</script>
+
+</body>
+</html>
